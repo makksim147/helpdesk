@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -16,7 +17,9 @@
 
         <div class="auth-heading">
 
-            <span class="brand-mark">?</span>
+            <span class="auth-eyebrow">
+                HELPDESK · СЛУЖБА ПОДДЕРЖКИ
+            </span>
 
             <h1>Создание аккаунта</h1>
 
@@ -40,17 +43,13 @@
                        maxlength="100"
                        required>
 
-                <div class="field-error"
-                     th:errors="*{name}">
-                </div>
+                <div class="field-error" th:errors="*{name}"></div>
 
             </div>
 
             <div class="field">
 
-                <label for="email">
-                    Электронная почта
-                </label>
+                <label for="email">Электронная почта</label>
 
                 <input type="email"
                        th:field="*{email}"
@@ -58,9 +57,7 @@
                        autocomplete="email"
                        required>
 
-                <div class="field-error"
-                     th:errors="*{email}">
-                </div>
+                <div class="field-error" th:errors="*{email}"></div>
 
             </div>
 
@@ -76,9 +73,7 @@
                        minlength="8"
                        required>
 
-                <div class="field-error"
-                     th:errors="*{password}">
-                </div>
+                <div class="field-error" th:errors="*{password}"></div>
 
             </div>
 
@@ -95,9 +90,7 @@
                        autocomplete="new-password"
                        required>
 
-                <div class="field-error"
-                     th:errors="*{confirmPassword}">
-                </div>
+                <div class="field-error" th:errors="*{confirmPassword}"></div>
 
             </div>
 
@@ -109,11 +102,8 @@
         </form>
 
         <p class="auth-link">
-
             Уже есть аккаунт?
-
             <a th:href="@{/login}">Войти</a>
-
         </p>
 
     </section>

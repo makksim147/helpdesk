@@ -1,0 +1,27 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190">
+  <defs>
+    <filter id="sh" x="-35%" y="-45%" width="170%" height="190%">
+      <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#4c65a5" flood-opacity=".22"></feDropShadow>
+    </filter>
+  </defs>
+  <circle cx="160" cy="96" r="79" fill="#fff" fill-opacity=".72"></circle>
+  <circle cx="160" cy="96" r="88" fill="none" stroke="#c7d4ff" stroke-width="1.5" stroke-dasharray="2 9"></circle>
+  <circle cx="52" cy="53" r="6" fill="#eda4ae"></circle>
+  <circle cx="269" cy="48" r="7" fill="#8edaba"></circle>
+  <circle cx="274" cy="145" r="4" fill="#a7b9f4"></circle>
+  <circle cx="48" cy="139" r="4" fill="#a7b9f4"></circle>
+  <g filter="url(#sh)">
+    <rect x="154" y="35" width="116" height="82" rx="26" fill="#46bd87"></rect>
+    <path d="M225 105l30 25-8-31" fill="#46bd87"></path>
+    <circle cx="190" cy="76" r="6" fill="white"></circle>
+    <circle cx="212" cy="76" r="6" fill="white"></circle>
+    <circle cx="234" cy="76" r="6" fill="white"></circle>
+    <rect x="48" y="68" width="151" height="91" rx="28" fill="#4568e8"></rect>
+    <path d="M80 143l-25 27 46-19" fill="#4568e8"></path>
+    <rect x="76" y="96" width="91" height="8" rx="4" fill="white"></rect>
+    <rect x="76" y="117" width="64" height="8" rx="4" fill="white" fill-opacity=".6"></rect>
+    <circle cx="210" cy="49" r="27" fill="#eb6977"></circle>
+    <text x="210" y="61" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="white">!</text>
+  </g>
+</svg>
