@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru" xmlns:th="http://www.thymeleaf.org">
 <body>
@@ -7,7 +8,6 @@
     <div class="container nav-inner">
 
         <a th:href="@{/}" class="brand">
-            <span class="brand-mark">?</span>
             <span>HelpDesk</span>
         </a>
 
@@ -41,7 +41,9 @@
 
             <th:block th:if="${#authorization.expression('!isAuthenticated()')}">
 
-                <a th:href="@{/login}">Войти</a>
+                <a th:href="@{/login}">
+                    Войти
+                </a>
 
                 <a th:href="@{/register}" class="button primary">
                     Регистрация

@@ -1,114 +1,159 @@
+
 <!DOCTYPE html>
 <html lang="ru" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HelpDesk</title>
+    <title>HelpDesk - служба поддержки</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 
 <div th:replace="~{fragments/header :: header}"></div>
 
-<main class="landing-container">
+<main class="landing-container hd-landing">
 
-    <section class="hero-section">
+    <section class="hd-hero" aria-labelledby="hero-title">
+        <div class="hd-hero-copy">
 
-        <h1 class="hero-title">
-            Ответ на любой ваш запрос
-        </h1>
+            <span class="hd-eyebrow">
+                <span class="hd-live-dot"></span>
+                Единое пространство поддержки
+            </span>
 
-        <p class="hero-description">
-            Создавайте обращения, отслеживайте их статус
-            и получайте помощь от наших специалистов.
+            <h1 id="hero-title">
+                Ответ на любой <span>ваш запрос</span>
+            </h1>
+
+            <p>
+                Создавайте обращения, отслеживайте их статус
+                и общайтесь со специалистами в одном удобном месте.
+            </p>
+
+            <div class="hd-hero-actions">
+
+                <a th:unless="${#authorization.expression('hasRole(''ADMIN'')')}"
+                   th:href="@{/tickets/create}"
+                   class="btn btn-blue-main hd-large-btn">
+                    Создать заявку <span aria-hidden="true">↗</span>
+                </a>
+
+                <a th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
+                   th:href="@{/admin/tickets}"
+                   class="btn btn-blue-main hd-large-btn">
+                    Панель администратора <span aria-hidden="true">↗</span>
+                </a>
+
+                <a th:unless="${#authorization.expression('isAuthenticated()')}"
+                   th:href="@{/login}"
+                   class="btn hd-outline-btn">
+                    Войти в аккаунт
+                </a>
+
+                <a th:if="${#authorization.expression('hasRole(''USER'')')}"
+                   th:href="@{/tickets/my}"
+                   class="btn hd-outline-btn">
+                    Мои заявки
+                </a>
+
+            </div>
+        </div>
+
+        <div class="hd-hero-art">
+            <img th:src="@{/img/hd-hero.svg}"
+                 alt="Поддержка: вопрос, уведомление и решение"
+                 width="520"
+                 height="440">
+        </div>
+    </section>
+
+    <section class="hd-features" aria-labelledby="features-title">
+
+        <div class="hd-section-heading">
+            <span class="hd-kicker">ПОМОГАЕМ РЕШАТЬ ВОПРОСЫ</span>
+            <h2 id="features-title">Все для удобной поддержки</h2>
+            <p>
+                Понятный процесс - от первого обращения
+                до готового решения.
+            </p>
+        </div>
+
+        <div class="hd-feature-grid">
+
+            <article class="hd-feature-card">
+                <div class="hd-feature-image">
+                    <img th:src="@{/img/hd-tools.svg}"
+                         alt="Инструменты специалиста"
+                         loading="lazy">
+                </div>
+
+                <div class="hd-feature-copy">
+                    <h3>Помощь специалиста</h3>
+                    <p>
+                        Опишите проблему, и специалист подключится,
+                        чтобы помочь найти решение.
+                    </p>
+                    <span class="hd-feature-rule" aria-hidden="true"></span>
+                </div>
+            </article>
+
+            <article class="hd-feature-card">
+                <div class="hd-feature-image">
+                    <img th:src="@{/img/hd-clock.svg}"
+                         alt="Секундомер"
+                         loading="lazy">
+                </div>
+
+                <div class="hd-feature-copy">
+                    <h3>Быстрый отклик</h3>
+                    <p>
+                        Следите за изменением статуса заявки
+                        и получайте ответы в личном кабинете.
+                    </p>
+                    <span class="hd-feature-rule" aria-hidden="true"></span>
+                </div>
+            </article>
+
+            <article class="hd-feature-card">
+                <div class="hd-feature-image">
+                    <img th:src="@{/img/hd-chat.svg}"
+                         alt="Диалог со службой поддержки"
+                         loading="lazy">
+                </div>
+
+                <div class="hd-feature-copy">
+                    <h3>Общение без потерь</h3>
+                    <p>
+                        Уточняйте детали и общайтесь со специалистом
+                        прямо внутри обращения.
+                    </p>
+                    <span class="hd-feature-rule" aria-hidden="true"></span>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="hd-bottom-cta" aria-labelledby="cta-title">
+
+        <span class="hd-kicker">НАЧНИТЕ С ОБРАЩЕНИЯ</span>
+
+        <h2 id="cta-title">Расскажите, что случилось</h2>
+
+        <p>
+            Ваш запрос и вся история решения будут в одном месте.
         </p>
 
         <a th:unless="${#authorization.expression('hasRole(''ADMIN'')')}"
            th:href="@{/tickets/create}"
-           class="btn btn-blue-main landing-button">
-            Создать заявку
+           class="btn btn-blue-main hd-large-btn">
+            Создать заявку <span aria-hidden="true">↗</span>
         </a>
 
         <a th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
            th:href="@{/admin/tickets}"
-           class="btn btn-blue-main landing-button">
-            Панель администратора
-        </a>
-
-    </section>
-
-    <section class="landing-features">
-
-        <h2 class="section-title">
-            Возможности HelpDesk
-        </h2>
-
-        <article class="feature-row">
-
-            <span class="feature-check" aria-hidden="true">✓</span>
-
-            <div class="feature-text">
-
-                <h3>Помощь по любому вопросу</h3>
-
-                <p>
-                    Наши специалисты помогут разобраться
-                    с любым интересующим вас вопросом
-                    по нашему продукту.
-                </p>
-
-            </div>
-
-        </article>
-
-        <article class="feature-row">
-
-            <span class="feature-check" aria-hidden="true">✓</span>
-
-            <div class="feature-text">
-
-                <h3>Быстрый отклик на заявку</h3>
-
-                <p>
-                    Создавайте обращения и отслеживайте
-                    процесс их рассмотрения в личном кабинете.
-                </p>
-
-            </div>
-
-        </article>
-
-        <article class="feature-row">
-
-            <span class="feature-check" aria-hidden="true">✓</span>
-
-            <div class="feature-text">
-
-                <h3>Общение со специалистом</h3>
-
-                <p>
-                    Оставляйте комментарии в заявке
-                    и получайте ответы от службы поддержки.
-                </p>
-
-            </div>
-
-        </article>
-
-    </section>
-
-    <section class="cta-bottom-section"
-             th:unless="${#authorization.expression('hasRole(''ADMIN'')')}">
-
-        <h2>Нужна помощь?</h2>
-
-        <p>
-            Создайте заявку, и наши специалисты вам ответят.
-        </p>
-
-        <a th:href="@{/tickets/create}"
-           class="btn btn-blue-main landing-button">
-            Создать заявку
+           class="btn btn-blue-main hd-large-btn">
+            Перейти к заявкам <span aria-hidden="true">↗</span>
         </a>
 
     </section>
